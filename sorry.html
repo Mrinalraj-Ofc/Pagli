@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Her 🌌</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(ellipse at center, #0a0a2a 0%, #000010 100%);
+      color: #fdfdfd;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Container */
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      flex-direction: column;
+      z-index: 5;
+    }
+
+    /* Title */
+    .title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 6vw, 4rem);
+      margin-bottom: 30px;
+      color: #ffcc99;
+      text-shadow: 
+        0 0 10px rgba(255,165,90,0.9),
+        0 0 20px rgba(255,120,50,0.7),
+        0 0 40px rgba(255,100,30,0.6);
+      animation: glowPulse 3s ease-in-out infinite alternate;
+      z-index: 10;
+    }
+    @keyframes glowPulse {
+      from { text-shadow: 0 0 10px rgba(255,165,90,0.9), 0 0 20px rgba(255,120,50,0.7); }
+      to { text-shadow: 0 0 20px rgba(255,180,120,1), 0 0 40px rgba(255,120,50,0.9), 0 0 60px rgba(255,80,20,0.8); }
+    }
+
+    /* Poem text */
+    .poem {
+      position: relative;
+      z-index: 5;
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      line-height: 1.8em;
+      max-width: 800px;
+      display: none; /* hidden until reveal */
+    }
+    .poem span {
+      opacity: 0;
+      display: block;
+      margin: 10px 0;
+      animation: fadeInLine 2s forwards;
+      text-shadow: 0 0 8px rgba(255,200,150,0.8);
+    }
+    @keyframes fadeInLine {
+      from { opacity: 0; filter: blur(5px); }
+      to { opacity: 1; filter: blur(0); }
+    }
+
+    /* Footer note */
+    #footerNote {
+      opacity: 0;
+      margin-top: 30px;
+      font-size: 1.2rem;
+      text-shadow: 0 0 10px #ff9;
+      transition: opacity 3s ease-in-out;
+    }
+
+    /* Button */
+    .button-container {
+      margin-top: 20px;
+    }
+    .surprise-btn {
+      background: #ff9966;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1.3rem;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff6600;
+      transition: transform 0.3s;
+    }
+    .surprise-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Static tiny stars */
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite alternate;
+      z-index: 1;
+      transition: transform 0.3s, filter 0.3s;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.2; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Shooting stars */
+    .shooting-star {
+      position: absolute;
+      width: 2px;
+      height: 100px;
+      background: linear-gradient(-45deg, rgba(255,200,150,1), rgba(255,255,255,0));
+      opacity: 0.8;
+      transform: rotate(45deg);
+      animation: shoot 1.5s linear forwards;
+      z-index: 2;
+    }
+    @keyframes shoot {
+      0% { transform: translate(0,0) rotate(45deg); opacity: 1; }
+      100% { transform: translate(-1000px,1000px) rotate(45deg); opacity: 0; }
+    }
+
+    /* Lantern hearts */
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      color: #ff4d6d;
+      opacity: 0.85;
+      text-shadow: 
+        0 0 10px rgba(255,150,80,0.9),
+        0 0 20px rgba(255,120,50,0.7),
+        0 0 40px rgba(255,80,20,0.6);
+      animation: floatUp 12s linear infinite;
+      z-index: 2;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Petals */
+    .petal {
+      position: absolute;
+      width: 16px;
+      height: 24px;
+      background: radial-gradient(circle at 30% 30%, #ffdde1, #ff7a7a);
+      border-radius: 70% 30% 70% 30% / 60% 40% 60% 40%;
+      opacity: 0.8;
+      animation: drift 15s linear infinite;
+      z-index: 2;
+    }
+    @keyframes drift {
+      0% { transform: translateY(-10%) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Music -->
+  <audio id="bg-music" loop>
+    <source src="Song.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <div class="title">I'm Deeply Sorry</div>
+
+    <!-- Reveal button -->
+    <div class="button-container">
+      <button class="surprise-btn" onclick="revealSurprise()">Reveal Surprise</button>
+    </div>
+
+    <!-- Hidden poem -->
+    <div class="poem" id="poem">
+      <span>In the silence of the night, I whisper to the stars...</span>
+      <span>Hoping they carry my apology to your gentle heart.</span>
+      <span>Each petal that drifts is a prayer I send for you,</span>
+      <span>Each lantern a promise — that I will listen, truly.</span>
+      <span>If my words once faltered, let my sky speak now,</span>
+      <span>Glowing with the care I could never frame before.</span>
+      <span>Please forgive the silly mistakes, forgive my haste,</span>
+      <span>For all I seek is your warmth, your smile, your grace.</span>
+    </div>
+    <div id="footerNote">For You, I was, am, and will Always there  ❤️ . . Please Maaf Kar Do Pagli 🥺 </div>
+  </div>
+
+  <script>
+    function revealSurprise() {
+      // Show poem
+      const poem = document.getElementById("poem");
+      poem.style.display = "block";
+
+      // Animate poem lines
+      const lines = document.querySelectorAll('.poem span');
+      lines.forEach((line, index) => {
+        line.style.animationDelay = `${index * 3}s`;
+      });
+
+      // Show footer after poem
+      setTimeout(() => {
+        document.getElementById("footerNote").style.opacity = 1;
+      }, lines.length * 3000 + 2000);
+
+      // Play background music
+      document.getElementById("bg-music").play();
+    }
+
+    /* Create static starfield */
+    function createStarField() {
+      const starCount = 200; 
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+
+        star.style.left = Math.random() * window.innerWidth + "px";
+        star.style.top = Math.random() * window.innerHeight + "px";
+
+        const size = Math.random() * 2 + 1;
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+
+        star.style.animationDuration = (1 + Math.random() * 3) + "s";
+        document.body.appendChild(star);
+      }
+    }
+    createStarField();
+
+    /* Shooting stars */
+    function createShootingStar() {
+      const star = document.createElement("div");
+      star.classList.add("shooting-star");
+
+      const startLeft = Math.random() * (window.innerWidth + 500);
+      const startTop = Math.random() * -300; 
+      star.style.left = startLeft + "px";
+      star.style.top = startTop + "px";
+
+      star.style.height = (60 + Math.random() * 100) + "px";
+      star.style.animationDuration = (1 + Math.random() * 1.5) + "s";
+
+      document.body.appendChild(star);
+      setTimeout(() => { star.remove(); }, 3000);
+    }
+    setInterval(() => {
+      const count = 2 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < count; i++) {
+        setTimeout(createShootingStar, i * 300);
+      }
+    }, 1200);
+
+    /* Hearts */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "&#10084;";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "-20px";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+      heart.style.animationDuration = (8 + Math.random() * 6) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => { heart.remove(); }, 15000);
+    }
+    setInterval(createHeart, 3000);
+
+    /* Petals */
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      petal.style.left = Math.random() * window.innerWidth + "px";
+      petal.style.top = "-20px";
+      petal.style.animationDuration = (10 + Math.random() * 10) + "s";
+      document.body.appendChild(petal);
+
+      setTimeout(() => { petal.remove(); }, 20000);
+    }
+    setInterval(createPetal, 2500);
+  </script>
+</body>
+</html>
