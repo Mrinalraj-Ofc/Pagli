@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/Pagli/static/css/main.f529bf99.css",
+    "main.js": "/Pagli/static/js/main.6244a3ce.js",
+    "static/js/453.3221f83f.chunk.js": "/Pagli/static/js/453.3221f83f.chunk.js",
+    "index.html": "/Pagli/index.html",
+    "main.f529bf99.css.map": "/Pagli/static/css/main.f529bf99.css.map",
+    "main.6244a3ce.js.map": "/Pagli/static/js/main.6244a3ce.js.map",
+    "453.3221f83f.chunk.js.map": "/Pagli/static/js/453.3221f83f.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.f529bf99.css",
+    "static/js/main.6244a3ce.js"
+  ]
+}
